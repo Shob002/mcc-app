@@ -1,44 +1,61 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import ProductManager from "../_components/ProductManager";
+import Image from "next/image";
+import { api } from "~/trpc/react";
 
-export default function AdminDashboard() {
-  const router = useRouter();
+export default function ProductsPage(){
 
-  useEffect(() => {
-    if (!localStorage.getItem("admin")) {
-      router.replace("/admin/login");
-    }
-  }, [router]);
+const {data:products=[]}
+=
+api.product.getAll.useQuery();
 
-  const logout = () => {
-    localStorage.removeItem("admin");
-    router.push("/");
-  };
+return(
 
-  return (
-    <main className="min-h-screen bg-[#f6f8f6] px-6 py-10">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="font-bold text-green-700">MASTER CROP CARE</p>
-            <h1 className="text-3xl font-black text-green-950">
-              Admin Dashboard
-            </h1>
-          </div>
+<div className="p-10">
 
-          <button
-            onClick={logout}
-            className="rounded-full bg-red-600 px-5 py-2 text-sm font-bold text-white hover:bg-red-700"
-          >
-            Logout
-          </button>
-        </div>
+<h1 className="text-4xl font-black mb-8">
 
-        <ProductManager />
-      </div>
-    </main>
-  );
+Products
+
+</h1>
+
+<div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+{products.map((product)=>(
+
+<div
+key={product.id}
+className="rounded-3xl shadow p-5"
+>
+
+<Image
+src={product.image ?? "/placeholder.png"}
+alt={product.name}
+width={400}
+height={250}
+className="h-48 w-full object-contain"
+/>
+
+<h2 className="font-bold mt-4">
+
+{product.name}
+
+</h2>
+
+<p>
+
+{product.description}
+
+</p>
+
+</div>
+
+))}
+
+</div>
+
+</div>
+
+)
+
 }

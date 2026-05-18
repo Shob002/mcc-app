@@ -2,22 +2,23 @@ import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 
 export const productRouter = createTRPCRouter({
+
   getAll: publicProcedure.query(async ({ ctx }) => {
     return await ctx.db.product.findMany({
-      orderBy: { createdAt: "desc" },
+      orderBy: {
+        createdAt: "desc",
+      },
     });
   }),
 
   create: publicProcedure
     .input(
       z.object({
-        title: z.string().min(1),
-        scientific: z.string().min(1),
-        category: z.string().min(1),
-        image: z.string().min(1),
-        alt: z.string().min(1),
-        description: z.string().min(1),
-        featured: z.boolean(),
+        name: z.string(),
+        category: z.string(),
+        price: z.string().optional(),
+        image: z.string().optional(),
+        description: z.string(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -29,36 +30,34 @@ export const productRouter = createTRPCRouter({
   update: publicProcedure
     .input(
       z.object({
-        id: z.string().min(1),
-        title: z.string().min(1),
-        scientific: z.string().min(1),
-        category: z.string().min(1),
-        image: z.string().min(1),
-        alt: z.string().min(1),
-        description: z.string().min(1),
-        featured: z.boolean(),
+        id: z.string(),
+        name: z.string(),
+        category: z.string(),
+        price: z.string().optional(),
+        image: z.string().optional(),
+        description: z.string(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
+      const { id, ...data } = input;
+
       return await ctx.db.product.update({
-        where: { id: input.id },
-        data: {
-          title: input.title,
-          scientific: input.scientific,
-          category: input.category,
-          image: input.image,
-          alt: input.alt,
-          description: input.description,
-          featured: input.featured,
-        },
+        where: { id },
+        data,
       });
     }),
 
   delete: publicProcedure
-    .input(z.object({ id: z.string().min(1) }))
+    .input(
+      z.object({
+        id: z.string(),
+      }),
+    )
     .mutation(async ({ ctx, input }) => {
       return await ctx.db.product.delete({
-        where: { id: input.id },
+        where: {
+          id: input.id,
+        },
       });
     }),
 });

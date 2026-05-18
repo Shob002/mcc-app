@@ -76,15 +76,11 @@ model VerificationToken {
 
 model Product {
   id          String   @id @default(cuid())
-  title       String
-  scientific  String
+  name        String
   category    String
-  image       String
-  alt         String
+  price       String?
+  image       String?
   description String
-  featured    Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-
-  @@index([category])
 }

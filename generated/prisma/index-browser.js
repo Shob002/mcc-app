@@ -168,13 +168,11 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
 
 exports.Prisma.ProductScalarFieldEnum = {
   id: 'id',
-  title: 'title',
-  scientific: 'scientific',
+  name: 'name',
   category: 'category',
+  price: 'price',
   image: 'image',
-  alt: 'alt',
   description: 'description',
-  featured: 'featured',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
