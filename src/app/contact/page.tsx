@@ -156,7 +156,7 @@ export default function ContactPage() {
 
                   <div
                     key={item.value}
-                    className="rounded-[2rem] bg-white p-5 shadow-lg"
+                    className="rounded-4xl bg-white p-5 shadow-lg"
                   >
                     <p className="text-xs font-black uppercase tracking-[0.25em] text-[#6b3f1d]">
                       {item.label}
@@ -172,7 +172,7 @@ export default function ContactPage() {
 
               </div>
 
-              <div className="mt-6 rounded-[2rem] bg-green-950 p-8 text-white shadow-2xl">
+              <div className="mt-6 rounded-4xl bg-green-950 p-8 text-white shadow-2xl">
 
                 <p className="text-xs font-black uppercase tracking-[0.25em] text-[#d8c09a]">
                   OFFICE DETAILS

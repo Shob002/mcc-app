@@ -114,7 +114,7 @@ export default function HomePage() {
           {[...partners, ...partners, ...partners].map((src, index) => (
             <div
               key={`${src}-${index}`}
-              className="flex h-24 w-60 shrink-0 items-center justify-center rounded-[2rem] border border-[#6b3f1d]/10 bg-[#f4ead8] p-5 shadow-sm"
+              className="flex h-24 w-60 shrink-0 items-center justify-center rounded-4xl border border-[#6b3f1d]/10 bg-[#f4ead8] p-5 shadow-sm"
             >
               <Image
                 src={src}
@@ -136,7 +136,7 @@ export default function HomePage() {
               Brand Intelligence
             </p>
 
-            <h2 className="mt-5 text-5xl font-black leading-[1] tracking-[-0.04em] text-green-950">
+            <h2 className="mt-5 text-5xl font-black leading-none tracking-[-0.04em] text-green-950">
               Brown is the ground.
               <br />
               Green is the future.
@@ -209,7 +209,7 @@ export default function HomePage() {
               Crop Care Portfolio
             </p>
 
-            <h2 className="mt-5 text-5xl font-black leading-[1] tracking-[-0.04em] text-green-950">
+            <h2 className="mt-5 text-5xl font-black leading-none tracking-[-0.04em] text-green-950">
               Practical technologies for healthier crops.
             </h2>
 
@@ -272,7 +272,7 @@ export default function HomePage() {
               Work With MCC
             </p>
 
-            <h2 className="mx-auto mt-5 max-w-4xl text-5xl font-black leading-[1] tracking-[-0.04em]">
+            <h2 className="mx-auto mt-5 max-w-4xl text-5xl font-black leading-none tracking-[-0.04em]">
               Build stronger crops with field-ready science.
             </h2>
 

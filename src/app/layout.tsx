@@ -93,7 +93,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <div className="relative mx-auto max-w-7xl">
                 <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr_1fr]">
                   <div>
-                    <div className="relative h-24 w-24 overflow-hidden rounded-[2rem] border border-white/10 bg-white/10 p-3 shadow-2xl">
+                    <div className="relative h-24 w-24 overflow-hidden rounded-4xl border border-white/10 bg-white/10 p-3 shadow-2xl">
                       <Image
                         src="/logo.png"
                         alt="Master Crop Care logo"
