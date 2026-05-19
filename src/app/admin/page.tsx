@@ -93,7 +93,7 @@ export default function AdminDashboard() {
           </div>
 
           <div className="relative z-10 mt-12 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[2rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
+            <div className="rounded-4xl border border-white/10 bg-white/10 p-5 backdrop-blur">
               <p className="text-xs font-black uppercase tracking-[0.2em] text-[#f3d9a5]">
                 Access
               </p>
@@ -101,7 +101,7 @@ export default function AdminDashboard() {
               <p className="mt-2 text-sm text-[#d8c09a]">Full dashboard access</p>
             </div>
 
-            <div className="rounded-[2rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
+            <div className="rounded-4xl border border-white/10 bg-white/10 p-5 backdrop-blur">
               <p className="text-xs font-black uppercase tracking-[0.2em] text-[#f3d9a5]">
                 Status
               </p>
@@ -109,7 +109,7 @@ export default function AdminDashboard() {
               <p className="mt-2 text-sm text-[#d8c09a]">System ready</p>
             </div>
 
-            <div className="rounded-[2rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
+            <div className="rounded-4xl border border-white/10 bg-white/10 p-5 backdrop-blur">
               <p className="text-xs font-black uppercase tracking-[0.2em] text-[#f3d9a5]">
                 Modules
               </p>

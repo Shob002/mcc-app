@@ -28,7 +28,7 @@ export default function AdminProductsPage() {
   return (
     <main className="min-h-screen bg-[#f7f3ec] px-6 py-10">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-4xl bg-gradient-to-r from-[#14351f] via-[#1f5c32] to-[#6b3f1d] p-8 shadow-2xl">
+        <div className="rounded-4xl bg-linear-to-r from-[#14351f] via-[#1f5c32] to-[#6b3f1d] p-8 shadow-2xl">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <p className="font-black uppercase tracking-[0.3em] text-green-100">

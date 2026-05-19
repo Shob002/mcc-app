@@ -72,7 +72,7 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="absolute -bottom-7 left-8 rounded-[2rem] bg-green-950 px-7 py-5 text-white shadow-2xl">
+            <div className="absolute -bottom-7 left-8 rounded-4xl bg-green-950 px-7 py-5 text-white shadow-2xl">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-[#d8c09a]">
                 Brand Promise
               </p>
@@ -91,7 +91,7 @@ export default function AboutPage() {
               Company Profile
             </p>
 
-            <h2 className="mt-5 text-5xl font-black leading-[1] tracking-[-0.04em] text-green-950">
+            <h2 className="mt-5 text-5xl font-black leading-none tracking-[-0.04em] text-green-950">
               Driving innovation in agriculture.
             </h2>
 
@@ -124,7 +124,7 @@ export default function AboutPage() {
             {strengths.map((item) => (
               <div
                 key={item}
-                className="rounded-[2rem] border border-[#6b3f1d]/10 bg-[#f4ead8] p-6 shadow-sm"
+                className="rounded-4xl border border-[#6b3f1d]/10 bg-[#f4ead8] p-6 shadow-sm"
               >
                 <p className="text-3xl font-black text-green-950">✓</p>
                 <h3 className="mt-4 text-lg font-black text-green-950">
@@ -182,7 +182,7 @@ export default function AboutPage() {
             MCC Vision
           </p>
 
-          <h2 className="mt-5 text-5xl font-black leading-[1] tracking-[-0.04em]">
+          <h2 className="mt-5 text-5xl font-black leading-none tracking-[-0.04em]">
             A growing agriculture company built on innovation and trust.
           </h2>
 

@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#102015] px-6">
-      <div className="w-full max-w-md rounded-[2rem] bg-white p-8 shadow-2xl">
+      <div className="w-full max-w-md rounded-4xl bg-white p-8 shadow-2xl">
 
         <p className="font-black uppercase tracking-[0.3em] text-green-700">
           MASTER CROP CARE

@@ -68,7 +68,7 @@ export default function ProductsPage() {
                 className="group overflow-hidden rounded-4xl border border-green-100 bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
               >
 
-                <div className="relative h-[260px] bg-gradient-to-br from-white to-green-50">
+                <div className="relative h-65 bg-linear-to-br from-white to-green-50">
 
                   <Image
                     src={
