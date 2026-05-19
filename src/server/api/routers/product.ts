@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
+import {
+  createTRPCRouter,
+  publicProcedure,
+} from "~/server/api/trpc";
 
 export const productRouter = createTRPCRouter({
 
@@ -23,7 +26,13 @@ export const productRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       return await ctx.db.product.create({
-        data: input,
+        data: {
+          name: input.name,
+          category: input.category,
+          price: input.price,
+          image: input.image,
+          description: input.description,
+        },
       });
     }),
 
@@ -39,11 +48,17 @@ export const productRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, ...data } = input;
-
       return await ctx.db.product.update({
-        where: { id },
-        data,
+        where: {
+          id: input.id,
+        },
+        data: {
+          name: input.name,
+          category: input.category,
+          price: input.price,
+          image: input.image,
+          description: input.description,
+        },
       });
     }),
 
@@ -60,4 +75,5 @@ export const productRouter = createTRPCRouter({
         },
       });
     }),
+
 });

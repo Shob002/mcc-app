@@ -1,62 +1,85 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-
-const ADMIN_PASSWORD = "masterbag123";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
-  useEffect(() => {
-    const isAdmin = localStorage.getItem("admin");
-
-    if (isAdmin === "true") {
-      router.replace("/admin");
-    }
-  }, [router]);
+  const [error, setError] = useState("");
 
   const login = () => {
-    if (password.trim() === ADMIN_PASSWORD) {
+    setError("");
+
+    if (!username || !password) {
+      setError("Username and password are required");
+      return;
+    }
+
+    const adminUsername =
+      process.env.NEXT_PUBLIC_ADMIN_USERNAME;
+
+    const adminPassword =
+      process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
+
+    if (
+      username === adminUsername &&
+      password === adminPassword
+    ) {
       localStorage.setItem("admin", "true");
       router.push("/admin");
       return;
     }
 
-    alert("Wrong password");
+    setError("Invalid credentials");
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f7f3ec] px-6">
-      <div className="w-full max-w-sm rounded-[2rem] bg-white p-8 shadow-xl">
-        <p className="font-black text-amber-800">MASTER CROP CARE</p>
+    <main className="flex min-h-screen items-center justify-center bg-[#102015] px-6">
+      <div className="w-full max-w-md rounded-[2rem] bg-white p-8 shadow-2xl">
 
-        <h1 className="mt-2 text-3xl font-black text-green-950">
+        <p className="font-black uppercase tracking-[0.3em] text-green-700">
+          MASTER CROP CARE
+        </p>
+
+        <h1 className="mt-3 text-3xl font-black text-green-950">
           Admin Login
         </h1>
 
-        <p className="mt-2 text-sm text-stone-500">
-          Secure access for website management.
-        </p>
+        <div className="mt-8 space-y-4">
 
-        <input
-          type="password"
-          placeholder="Enter admin password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") login();
-          }}
-          className="mt-6 w-full rounded-xl border px-4 py-3 outline-none focus:border-amber-800"
-        />
+          <input
+            placeholder="Username"
+            value={username}
+            onChange={(e)=>setUsername(e.target.value)}
+            className="w-full rounded-2xl border p-4 outline-none focus:border-green-700"
+          />
 
-        <button
-          onClick={login}
-          className="mt-6 w-full rounded-xl bg-amber-900 py-3 font-bold text-white hover:bg-green-900"
-        >
-          Login
-        </button>
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e)=>setPassword(e.target.value)}
+            className="w-full rounded-2xl border p-4 outline-none focus:border-green-700"
+          />
+
+          {error && (
+            <p className="rounded-xl bg-red-100 p-3 text-sm font-bold text-red-700">
+              {error}
+            </p>
+          )}
+
+          <button
+            onClick={login}
+            className="w-full rounded-2xl bg-green-900 p-4 font-black text-white transition hover:bg-green-800"
+          >
+            Login
+          </button>
+
+        </div>
+
       </div>
     </main>
   );
