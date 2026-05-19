@@ -29,31 +29,53 @@ export default function ProductManager() {
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [uploading, setUploading] = useState(false);
 
   const resetForm = () => {
     setForm(emptyForm);
     setEditingId(null);
     setError("");
+    setSuccess("");
   };
 
   const createProduct = api.product.create.useMutation({
     onSuccess: async () => {
       await utils.product.getAll.invalidate();
-      resetForm();
+      setSuccess("Product added successfully.");
+      setError("");
+      setForm(emptyForm);
+      setEditingId(null);
+    },
+    onError: (err) => {
+      setError(err.message);
+      console.error("CREATE PRODUCT ERROR:", err);
     },
   });
 
   const updateProduct = api.product.update.useMutation({
     onSuccess: async () => {
       await utils.product.getAll.invalidate();
-      resetForm();
+      setSuccess("Product updated successfully.");
+      setError("");
+      setForm(emptyForm);
+      setEditingId(null);
+    },
+    onError: (err) => {
+      setError(err.message);
+      console.error("UPDATE PRODUCT ERROR:", err);
     },
   });
 
   const deleteProduct = api.product.delete.useMutation({
     onSuccess: async () => {
       await utils.product.getAll.invalidate();
+      setSuccess("Product deleted successfully.");
+      setError("");
+    },
+    onError: (err) => {
+      setError(err.message);
+      console.error("DELETE PRODUCT ERROR:", err);
     },
   });
 
@@ -66,7 +88,6 @@ export default function ProductManager() {
 
   const uploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-
     if (!file) return;
 
     const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
@@ -74,13 +95,14 @@ export default function ProductManager() {
 
     if (!cloudName || !uploadPreset) {
       setError(
-        "Cloudinary env missing. Add NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET in .env",
+        "Cloudinary env missing in Vercel. Add NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET.",
       );
       return;
     }
 
     setUploading(true);
     setError("");
+    setSuccess("");
 
     const data = new FormData();
     data.append("file", file);
@@ -100,19 +122,20 @@ export default function ProductManager() {
       if (!response.ok) {
         setError(
           result.error?.message ??
-            "Cloudinary upload failed. Check unsigned upload preset.",
+            "Cloudinary upload failed. Use unsigned upload preset.",
         );
         return;
       }
 
       if (!result.secure_url) {
-        setError("Upload completed but image URL not received.");
+        setError("Upload completed, but image URL was not returned.");
         return;
       }
 
       updateField("image", result.secure_url);
+      setSuccess("Image uploaded successfully.");
     } catch {
-      setError("Upload failed. Check internet or Cloudinary settings.");
+      setError("Image upload failed. Check Cloudinary settings.");
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -121,10 +144,22 @@ export default function ProductManager() {
 
   const submit = () => {
     setError("");
+    setSuccess("");
 
-    if (!form.name.trim()) return setError("Product name required");
-    if (!form.category.trim()) return setError("Category required");
-    if (!form.description.trim()) return setError("Description required");
+    if (!form.name.trim()) {
+      setError("Product name is required.");
+      return;
+    }
+
+    if (!form.category.trim()) {
+      setError("Category is required.");
+      return;
+    }
+
+    if (!form.description.trim()) {
+      setError("Description is required.");
+      return;
+    }
 
     const payload = {
       name: form.name.trim(),
@@ -144,7 +179,8 @@ export default function ProductManager() {
     }
   };
 
-  const isSubmitting = createProduct.isPending || updateProduct.isPending;
+  const isSubmitting =
+    createProduct.isPending || updateProduct.isPending || deleteProduct.isPending;
 
   return (
     <section className="grid gap-10 lg:grid-cols-[430px_1fr]">
@@ -162,21 +198,21 @@ export default function ProductManager() {
             placeholder="Product Name"
             value={form.name}
             onChange={(e) => updateField("name", e.target.value)}
-            className="w-full rounded-2xl border px-4 py-3"
+            className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-green-700"
           />
 
           <input
             placeholder="Category"
             value={form.category}
             onChange={(e) => updateField("category", e.target.value)}
-            className="w-full rounded-2xl border px-4 py-3"
+            className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-green-700"
           />
 
           <input
             placeholder="Price"
             value={form.price}
             onChange={(e) => updateField("price", e.target.value)}
-            className="w-full rounded-2xl border px-4 py-3"
+            className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-green-700"
           />
 
           <label className="block rounded-2xl border-2 border-dashed border-green-300 bg-green-50 p-5 text-center">
@@ -197,7 +233,7 @@ export default function ProductManager() {
             placeholder="Or paste image URL"
             value={form.image}
             onChange={(e) => updateField("image", e.target.value)}
-            className="w-full rounded-2xl border px-4 py-3"
+            className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-green-700"
           />
 
           {form.image && (
@@ -207,6 +243,7 @@ export default function ProductManager() {
                 alt="Product preview"
                 fill
                 className="object-contain p-4"
+                unoptimized
               />
             </div>
           )}
@@ -216,7 +253,7 @@ export default function ProductManager() {
             placeholder="Description"
             value={form.description}
             onChange={(e) => updateField("description", e.target.value)}
-            className="w-full rounded-2xl border px-4 py-3"
+            className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-green-700"
           />
 
           {error && (
@@ -225,10 +262,17 @@ export default function ProductManager() {
             </div>
           )}
 
+          {success && (
+            <div className="rounded-xl bg-green-50 p-3 text-sm font-bold text-green-700">
+              {success}
+            </div>
+          )}
+
           <button
+            type="button"
             onClick={submit}
             disabled={isSubmitting || uploading}
-            className="w-full rounded-2xl bg-green-900 py-3 font-black text-white disabled:opacity-60"
+            className="w-full rounded-2xl bg-green-900 py-3 font-black text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting
               ? "Saving..."
@@ -238,17 +282,27 @@ export default function ProductManager() {
           </button>
 
           <button
+            type="button"
             onClick={resetForm}
             className="w-full rounded-2xl border border-green-900 py-3 font-black text-green-900"
           >
-            Clear Form
+            {editingId ? "Cancel Edit" : "Clear Form"}
           </button>
         </div>
       </div>
 
       <div>
         {isLoading ? (
-          <div>Loading...</div>
+          <div className="rounded-4xl bg-white p-10 text-center font-bold text-gray-500">
+            Loading products...
+          </div>
+        ) : products.length === 0 ? (
+          <div className="rounded-4xl bg-white p-10 text-center">
+            <h3 className="text-2xl font-black text-green-950">
+              No products available
+            </h3>
+            <p className="mt-2 text-gray-500">Add your first product.</p>
+          </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {products.map((product) => (
@@ -256,21 +310,37 @@ export default function ProductManager() {
                 key={product.id}
                 className="rounded-4xl border bg-white p-4 shadow"
               >
-                <div className="relative h-48">
+                <div className="relative h-48 overflow-hidden rounded-2xl bg-green-50">
                   <Image
                     src={product.image || "/placeholder.png"}
                     alt={product.name}
                     fill
-                    className="object-contain"
+                    className="object-contain p-4"
+                    unoptimized
                   />
                 </div>
 
-                <h3 className="mt-4 text-xl font-black">{product.name}</h3>
+                <p className="mt-4 text-xs font-black uppercase tracking-wide text-green-700">
+                  {product.category}
+                </p>
 
-                <p>{product.description}</p>
+                <h3 className="mt-1 text-xl font-black text-green-950">
+                  {product.name}
+                </h3>
+
+                {product.price && (
+                  <p className="mt-1 font-black text-[#6b3f1d]">
+                    ₹{product.price}
+                  </p>
+                )}
+
+                <p className="mt-2 line-clamp-3 text-sm leading-6 text-gray-600">
+                  {product.description}
+                </p>
 
                 <div className="mt-4 flex gap-2">
                   <button
+                    type="button"
                     onClick={() => {
                       setEditingId(product.id);
                       setForm({
@@ -280,19 +350,24 @@ export default function ProductManager() {
                         image: product.image ?? "",
                         description: product.description,
                       });
+                      setError("");
+                      setSuccess("");
                     }}
-                    className="flex-1 rounded-xl bg-blue-600 py-2 text-white"
+                    className="flex-1 rounded-xl bg-blue-600 py-2 font-bold text-white"
                   >
                     Edit
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => {
-                      deleteProduct.mutate({
-                        id: product.id,
-                      });
+                      const ok = window.confirm(`Delete ${product.name}?`);
+                      if (ok) {
+                        deleteProduct.mutate({ id: product.id });
+                      }
                     }}
-                    className="flex-1 rounded-xl bg-red-600 py-2 text-white"
+                    disabled={deleteProduct.isPending}
+                    className="flex-1 rounded-xl bg-red-600 py-2 font-bold text-white disabled:opacity-60"
                   >
                     Delete
                   </button>

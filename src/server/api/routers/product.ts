@@ -5,11 +5,11 @@ import {
 } from "~/server/api/trpc";
 
 const productInput = z.object({
-  name: z.string().min(1),
-  category: z.string().min(1),
+  name: z.string().min(1, "Product name is required"),
+  category: z.string().min(1, "Category is required"),
   price: z.string().optional(),
   image: z.string().optional(),
-  description: z.string().min(1),
+  description: z.string().min(1, "Description is required"),
 });
 
 export const productRouter = createTRPCRouter({
@@ -25,13 +25,7 @@ export const productRouter = createTRPCRouter({
     .input(productInput)
     .mutation(async ({ ctx, input }) => {
       return ctx.db.product.create({
-        data: {
-          name: input.name,
-          category: input.category,
-          price: input.price,
-          image: input.image,
-          description: input.description,
-        },
+        data: input,
       });
     }),
 
@@ -45,9 +39,7 @@ export const productRouter = createTRPCRouter({
       const { id, ...data } = input;
 
       return ctx.db.product.update({
-        where: {
-          id,
-        },
+        where: { id },
         data,
       });
     }),
