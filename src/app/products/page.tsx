@@ -40,7 +40,6 @@ export default function ProductsPage() {
   return (
     <main className="min-h-screen bg-[#f6f8f6] px-6 py-20">
       <div className="mx-auto max-w-7xl">
-
         {/* Header */}
         <div className="mb-16 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
@@ -78,17 +77,17 @@ export default function ProductsPage() {
                   <h2 className="text-3xl font-black text-green-950">
                     {category}
                   </h2>
-
                   <div className="mt-2 h-1 w-24 rounded-full bg-green-700" />
                 </div>
 
-                {/* Category Products */}
+                {/* Products Grid */}
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {groupedProducts[category]?.map((product) => (
                     <article
                       key={product.id}
                       className="group overflow-hidden rounded-3xl border border-green-100 bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
                     >
+                      {/* Product Image */}
                       <div className="relative h-64 bg-gradient-to-br from-white to-green-50">
                         <Image
                           src={product.image || "/placeholder.png"}
@@ -98,6 +97,7 @@ export default function ProductsPage() {
                         />
                       </div>
 
+                      {/* Product Details */}
                       <div className="p-6">
                         <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-green-800">
                           {product.category}
@@ -107,9 +107,13 @@ export default function ProductsPage() {
                           {product.name}
                         </h3>
 
-                        {product.price && (
+                        {product.price ? (
                           <p className="mt-2 text-lg font-black text-[#6b3f1d]">
-                            ₹{Number(product.price).toLocaleString("en-IN")}
+                            {product.price}
+                          </p>
+                        ) : (
+                          <p className="mt-2 text-sm font-semibold text-green-700">
+                            Contact for Price
                           </p>
                         )}
 
