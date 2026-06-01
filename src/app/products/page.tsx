@@ -19,13 +19,30 @@ export default function ProductsPage() {
     );
   }
 
+  // Group products by category
+  const groupedProducts = products.reduce(
+    (acc, product) => {
+      const category = product.category || "Other";
+
+      if (!acc[category]) {
+        acc[category] = [];
+      }
+
+      acc[category].push(product);
+      return acc;
+    },
+    {} as Record<string, typeof products>,
+  );
+
+  // Sort category names alphabetically
+  const sortedCategories = Object.keys(groupedProducts).sort();
+
   return (
     <main className="min-h-screen bg-[#f6f8f6] px-6 py-20">
-
       <div className="mx-auto max-w-7xl">
 
-        <div className="mb-12 text-center">
-
+        {/* Header */}
+        <div className="mb-16 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-green-700">
             Master Crop Care
           </p>
@@ -39,13 +56,10 @@ export default function ProductsPage() {
             pheromone traps, lures and field-ready products
             for modern farming.
           </p>
-
         </div>
 
         {products.length === 0 ? (
-
           <div className="rounded-3xl bg-white p-12 text-center shadow-lg">
-
             <h2 className="text-2xl font-black text-green-950">
               No products available
             </h2>
@@ -54,68 +68,63 @@ export default function ProductsPage() {
               Products added from admin dashboard
               will appear automatically.
             </p>
-
           </div>
-
         ) : (
-
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-
-            {products.map((product) => (
-
-              <article
-                key={product.id}
-                className="group overflow-hidden rounded-4xl border border-green-100 bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
-              >
-
-                <div className="relative h-65 bg-linear-to-br from-white to-green-50">
-
-                  <Image
-                    src={
-                      product.image ||
-                      "/placeholder.png"
-                    }
-                    alt={product.name}
-                    fill
-                    className="object-contain p-5 transition duration-300 group-hover:scale-105"
-                  />
-
-                </div>
-
-                <div className="p-6">
-
-                  <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-green-800">
-                    {product.category}
-                  </span>
-
-                  <h2 className="mt-4 text-xl font-black text-green-950">
-                    {product.name}
+          <div className="space-y-20">
+            {sortedCategories.map((category) => (
+              <section key={category}>
+                {/* Category Heading */}
+                <div className="mb-8">
+                  <h2 className="text-3xl font-black text-green-950">
+                    {category}
                   </h2>
 
-                  {product.price && (
-
-                    <p className="mt-2 text-lg font-black text-[#6b3f1d]">
-                      ₹{product.price}
-                    </p>
-
-                  )}
-
-                  <p className="mt-3 line-clamp-4 text-sm leading-6 text-gray-600">
-                    {product.description}
-                  </p>
-
+                  <div className="mt-2 h-1 w-24 rounded-full bg-green-700" />
                 </div>
 
-              </article>
+                {/* Category Products */}
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {groupedProducts[category]?.map((product) => (
+                    <article
+                      key={product.id}
+                      className="group overflow-hidden rounded-3xl border border-green-100 bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                    >
+                      <div className="relative h-64 bg-gradient-to-br from-white to-green-50">
+                        <Image
+                          src={product.image || "/placeholder.png"}
+                          alt={product.name}
+                          fill
+                          className="object-contain p-5 transition duration-300 group-hover:scale-105"
+                        />
+                      </div>
 
+                      <div className="p-6">
+                        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-green-800">
+                          {product.category}
+                        </span>
+
+                        <h3 className="mt-4 text-xl font-black text-green-950">
+                          {product.name}
+                        </h3>
+
+                        {product.price && (
+                          <p className="mt-2 text-lg font-black text-[#6b3f1d]">
+                            ₹{Number(product.price).toLocaleString("en-IN")}
+                          </p>
+                        )}
+
+                        <p className="mt-3 line-clamp-4 text-sm leading-6 text-gray-600">
+                          {product.description}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
             ))}
-
           </div>
-
         )}
-
       </div>
-
     </main>
   );
 }
