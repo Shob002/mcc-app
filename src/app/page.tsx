@@ -1,7 +1,7 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "./_components/Hero";
+import LogoIntro from "./_components/LogoIntro";
 
 const categories = [
   {
@@ -66,6 +66,8 @@ const approach = [
 export default function HomePage() {
   return (
     <main className="overflow-hidden bg-[#F7F8F2] text-[#173B2B]">
+      <LogoIntro />
+
       {/* HERO */}
       <Hero />
 
